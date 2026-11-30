@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bảng tuần hoàn 3D</title>
+  <link rel="stylesheet" href="element-sphere.css">
+</head>
+<body class="mode-table">
+  <canvas id="starfield" aria-hidden="true"></canvas>
+  <div class="nebula nebula-a"></div>
+  <div class="nebula nebula-b"></div>
+
+  <nav class="secondary-nav" aria-label="Các mô hình phụ">
+    <a href="vietnam-map.html">Bản đồ Việt Nam</a>
+    <a href="element-sphere.html">Cầu 3D</a>
+  </nav>
+
+  <main class="scene" aria-label="Mô hình cầu 3D của 36 nguyên tố hóa học">
+    <div class="sphere-shell">
+      <div class="sphere-glow"></div>
+      <div id="element-sphere" class="element-sphere"></div>
+    </div>
+  </main>
+
+  <main class="periodic-panel" aria-label="Bảng tuần hoàn 36 nguyên tố đầu tiên">
+    <header class="periodic-header">
+      <div>
+        <p class="eyebrow">BẢNG CHÍNH · KHÁM PHÁ NGUYÊN TỐ</p>
+        <h1>Bảng tuần hoàn <span>3D</span></h1>
+      </div>
+      <label class="element-search-wrap">
+        <span aria-hidden="true">⌕</span>
+        <input id="element-search" type="search" placeholder="Tìm tên, ký hiệu, số hiệu..." autocomplete="off" aria-label="Tìm nguyên tố theo tên, ký hiệu hoặc số hiệu">
+        <output id="search-count" aria-live="polite"></output>
+      </label>
+    </header>
+    <div class="category-filters" role="group" aria-label="Phân loại và chế độ biểu diễn">
+      <button type="button" class="category-filter active" data-category="all" aria-pressed="true">Tất cả <span class="filter-count"></span></button>
+      <button type="button" class="category-filter" data-category="metal" aria-pressed="false" style="--category-color:#63aaff"><span class="category-swatch" aria-hidden="true"></span>Kim loại <span class="filter-count"></span></button>
+      <button type="button" class="category-filter" data-category="nonmetal" aria-pressed="false" style="--category-color:#9be64b"><span class="category-swatch" aria-hidden="true"></span>Phi kim <span class="filter-count"></span></button>
+      <button type="button" class="category-filter" data-category="metalloid" aria-pressed="false" style="--category-color:#55dfbd"><span class="category-swatch" aria-hidden="true"></span>Á kim <span class="filter-count"></span></button>
+      <button type="button" class="category-filter" data-category="noble" aria-pressed="false" style="--category-color:#b68cff"><span class="category-swatch" aria-hidden="true"></span>Khí hiếm <span class="filter-count"></span></button>
+      <button id="compare-toggle" class="category-filter compare-toggle" type="button" aria-pressed="false" aria-label="Chọn hai nguyên tố để so sánh">⇄ So sánh 2 nguyên tố</button>
+      <button id="oxide-base-toggle" class="category-filter oxide-base-toggle" type="button" aria-pressed="false" aria-label="Hiển thị tính axit–bazơ của oxide và hydroxide cao nhất" title="Hiển thị tính axit–bazơ của oxide và hydroxide cao nhất"><span class="oxide-base-toggle-swatch" aria-hidden="true"></span>Oxit & hydroxide</button>
+    </div>
+    <div class="oxide-base-legend" id="oxide-base-legend" hidden aria-label="Chú giải tính axit–bazơ của oxide và hydroxide">
+      <span class="oxide-base-legend-title">Oxit cao nhất · OH/axit tương ứng</span>
+      <span class="oxide-base-key basic">Bazơ</span>
+      <span class="oxide-base-key amphoteric">Lưỡng tính</span>
+      <span class="oxide-base-key acidic">Axit</span>
+      <span class="oxide-base-key neutral">Trung tính</span>
+      <span class="oxide-base-key unavailable">Không áp dụng</span>
+      <small>OH = hydroxide; với oxide axit, hiển thị axit tương ứng. Phân loại định tính theo hợp chất phổ biến ở mức oxi hóa cao.</small>
+    </div>
+    <div class="nonmetal-character-legend" id="nonmetal-character-legend" hidden aria-label="Chú giải xu hướng tính phi kim">
+      <span>Tính phi kim · thấp</span>
+      <span class="nonmetal-character-gradient" aria-hidden="true"></span>
+      <span>cao</span>
+      <small>Áp dụng cho mọi nguyên tố · xu hướng tuần hoàn minh hoạ, không phải độ âm điện.</small>
+    </div>
+    <div class="table-grid-viewport">
+      <div class="periodic-grid" id="periodic-grid" aria-label="Bảng tuần hoàn theo nhóm và chu kỳ">
+        <div class="group-labels" id="group-labels" aria-hidden="true"></div>
+        <div class="period-labels" id="period-labels" aria-hidden="true"></div>
+      </div>
+      <p class="no-results" id="no-results" hidden>Không tìm thấy nguyên tố phù hợp.</p>
+    </div>
+    <p class="table-hint" aria-live="polite">Cột là nhóm IUPAC (kèm ký hiệu A/B) · hàng là chu kỳ · chọn nguyên tố để xem chi tiết.</p>
+  </main>
+
+  <div class="mode-toolbar" aria-label="Công cụ điều khiển">
+    <button id="play-toggle" type="button" title="Tạm dừng">Ⅱ</button>
+    <button id="reset-view" type="button" title="Đặt lại">↺</button>
+    <button id="speed-toggle" type="button" title="Tốc độ xoay">1×</button>
+    <button id="light-toggle" type="button" title="Tắt ánh sáng">✦</button>
+  </div>
+
+  <dialog id="element-dialog" class="element-dialog">
+    <button id="close-dialog" type="button" aria-label="Đóng">×</button>
+    <div id="dialog-content"></div>
+  </dialog>
+
+  <script src="element-sphere.js"></script>
+</body>
+</html>

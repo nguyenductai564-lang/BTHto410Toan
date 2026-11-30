@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bản đồ Việt Nam 3D · Bảng phụ</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <div>
+        <p class="eyebrow">BẢNG PHỤ · KHÁM PHÁ VIỆT NAM</p>
+        <h1>Bản đồ Việt Nam <span>3D</span></h1>
+        <p class="element-count">36 địa danh</p>
+      </div>
+      <div class="search-wrap">
+        <input id="search" type="search" placeholder="Tìm nguyên tố, tỉnh/thành..." aria-label="Tìm nguyên tố, tỉnh, thành phố hoặc quần đảo">
+        <a class="sphere-link" href="index.html">Bảng tuần hoàn chính</a>
+      </div>
+    </header>
+
+    <section class="filters" id="filters" aria-label="Bộ lọc địa danh"></section>
+
+    <section class="table-wrap">
+      <div id="periodic-table" class="periodic-table" aria-label="Bản đồ Việt Nam chia theo ranh giới tỉnh, thành phố"></div>
+    </section>
+    <p class="map-credit">Mô hình phụ · <a href="element-sphere.html">Mở cầu 3D nguyên tố</a> · Ranh giới tỉnh/thành (2026): <a href="https://sapnhap.bando.com.vn/" target="_blank" rel="noopener noreferrer">Bản đồ tra cứu các Đơn vị Hành chính Việt Nam</a>; dữ liệu GeoJSON từ <a href="https://github.com/thanglequoc/vietnamese-provinces-database" target="_blank" rel="noopener noreferrer">Vietnamese Provinces Database</a>. Biểu tượng quần đảo được giản lược theo hình dáng tham khảo từ <a href="https://github.com/CleisonPaiva/geoquiz/tree/main/data/countries" target="_blank" rel="noopener noreferrer">GeoJSON</a>.</p>
+
+    <section class="legend" aria-label="Chú thích">
+      <span><i class="dot metal"></i>Kim loại</span>
+      <span><i class="dot metalloid"></i>Á kim</span>
+      <span><i class="dot nonmetal"></i>Phi kim</span>
+      <span><i class="dot noble"></i>Khí hiếm</span>
+    </section>
+  </main>
+
+  <dialog id="element-dialog">
+    <button id="close-dialog" class="close" aria-label="Đóng">×</button>
+    <div id="dialog-content"></div>
+  </dialog>
+
+  <script src="vietnam-map-data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

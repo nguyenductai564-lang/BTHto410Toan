@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cầu 3D nguyên tố · Bảng phụ</title>
+  <link rel="stylesheet" href="element-sphere.css">
+</head>
+<body class="mode-sphere">
+  <canvas id="starfield" aria-hidden="true"></canvas>
+  <div class="nebula nebula-a"></div>
+  <div class="nebula nebula-b"></div>
+
+  <a class="back-link" href="index.html" aria-label="Quay lại bảng tuần hoàn chính">← Bảng tuần hoàn chính</a>
+  <nav class="secondary-nav" aria-label="Các mô hình phụ">
+    <a href="vietnam-map.html">Bản đồ Việt Nam</a>
+  </nav>
+
+  <main class="scene" aria-label="Mô hình cầu 3D của 36 nguyên tố hóa học">
+    <div class="sphere-shell">
+      <div class="sphere-glow"></div>
+      <div id="element-sphere" class="element-sphere"></div>
+    </div>
+  </main>
+
+  <main class="periodic-panel" aria-label="Bảng tuần hoàn 36 nguyên tố đầu tiên">
+    <header class="periodic-header">
+      <div>
+        <p class="eyebrow">KHÁM PHÁ NGUYÊN TỐ</p>
+        <h1>Bảng tuần hoàn <span>3D</span></h1>
+      </div>
+      <label class="element-search-wrap">
+        <span aria-hidden="true">⌕</span>
+        <input id="element-search" type="search" placeholder="Tìm tên, ký hiệu, số hiệu..." autocomplete="off" aria-label="Tìm nguyên tố theo tên, ký hiệu hoặc số hiệu">
+        <output id="search-count" aria-live="polite"></output>
+      </label>
+    </header>
+    <div class="table-grid-viewport">
+      <div class="periodic-grid" id="periodic-grid" aria-label="Bảng tuần hoàn theo nhóm và chu kỳ">
+        <div class="group-labels" id="group-labels" aria-hidden="true"></div>
+        <div class="period-labels" id="period-labels" aria-hidden="true"></div>
+      </div>
+      <p class="no-results" id="no-results" hidden>Không tìm thấy nguyên tố phù hợp.</p>
+    </div>
+    <p class="table-hint">Cột là nhóm IUPAC (kèm ký hiệu A/B) · hàng là chu kỳ · chọn nguyên tố để xem mô hình 3D.</p>
+  </main>
+
+  <div class="mode-toolbar" aria-label="Công cụ điều khiển">
+    <button id="play-toggle" type="button" title="Tạm dừng">Ⅱ</button>
+    <button id="reset-view" type="button" title="Đặt lại">↺</button>
+    <button id="speed-toggle" type="button" title="Tốc độ xoay">1×</button>
+    <button id="light-toggle" type="button" title="Tắt ánh sáng">✦</button>
+  </div>
+
+  <dialog id="element-dialog" class="element-dialog">
+    <button id="close-dialog" type="button" aria-label="Đóng">×</button>
+    <div id="dialog-content"></div>
+  </dialog>
+
+  <script src="element-sphere.js"></script>
+</body>
+</html>
